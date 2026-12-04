@@ -19,15 +19,7 @@ type HistoryRecord = {
 
 type Page = "calculator" | "prices" | "history";
 
-const defaultProducts: Product[] = [
-  { id: "1", name: "Gokul", price: "82.5", quantity: 0 },
-  { id: "2", name: "Chitle Cow", price: "80", quantity: 0 },
-  { id: "3", name: "Chitle Buffalo", price: "85", quantity: 0 },
-  { id: "4", name: "Pavsher Gov", price: "", quantity: 0 },
-  { id: "5", name: "Dahi Pavsher", price: "", quantity: 0 },
-  { id: "6", name: "Dahi Ardha", price: "", quantity: 0 },
-  { id: "7", name: "Dahi Box", price: "", quantity: 0 },
-];
+const defaultProducts: Product[] = [];
 
 const money = (amount: number) =>
   new Intl.NumberFormat("en-IN", {
@@ -246,11 +238,10 @@ export default function Home() {
                   setPage(item.id);
                   setSelectedHistory(null);
                 }}
-                className={`flex-1 rounded-lg px-3 py-3 text-xs font-semibold transition sm:flex-none sm:px-5 sm:text-sm ${
-                  page === item.id
-                    ? "bg-blue-600 text-white shadow-sm"
-                    : "text-slate-500 hover:bg-slate-100 hover:text-slate-800"
-                }`}
+                className={`flex-1 rounded-lg px-3 py-3 text-xs font-semibold transition sm:flex-none sm:px-5 sm:text-sm ${page === item.id
+                  ? "bg-blue-600 text-white shadow-sm"
+                  : "text-slate-500 hover:bg-slate-100 hover:text-slate-800"
+                  }`}
               >
                 {item.label}
               </button>
@@ -284,7 +275,16 @@ export default function Home() {
                 <span>Quantity (L)</span>
                 <span>Amount</span>
               </div>
-
+              {products.length === 0 && (
+                <div className="rounded-xl bg-slate-50 px-4 py-12 text-center">
+                  <h3 className="font-bold text-slate-700">
+                    No products added yet
+                  </h3>
+                  <p className="mt-2 text-sm text-slate-400">
+                    Add your first milk product below to start calculating.
+                  </p>
+                </div>
+              )}
               {products.map((product) => (
                 <div
                   key={product.id}
@@ -414,6 +414,16 @@ export default function Home() {
             </div>
 
             <div className="space-y-3">
+              {products.length === 0 && (
+                <div className="rounded-xl bg-slate-50 px-4 py-12 text-center">
+                  <h3 className="font-bold text-slate-700">
+                    No products available
+                  </h3>
+                  <p className="mt-2 text-sm text-slate-400">
+                    Add products from the Calculator page.
+                  </p>
+                </div>
+              )}
               {products.map((product) => (
                 <div
                   key={product.id}
