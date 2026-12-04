@@ -125,6 +125,10 @@ export default function Home() {
 
   // Add a new product
   const addProduct = () => {
+    if (!newProduct.trim()) {
+    alert("Please enter a product name.");
+    return;
+  }
     const name = newProduct.trim();
 
     if (!name) return;
